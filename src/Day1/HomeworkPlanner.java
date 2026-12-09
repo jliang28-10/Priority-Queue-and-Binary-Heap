@@ -23,30 +23,35 @@ public class HomeworkPlanner {
     /** Create an empty planner. */
     public HomeworkPlanner() {
         // TODO: create a new, empty MinPQ and save it in pq
+        pq = new MinPQ<Assignment>();
     }
 
     /** Add an assignment to the planner. */
     public void add(Assignment a) {
         // TODO: throw an IllegalArgumentException if a is null,
         //       otherwise insert it into the priority queue
+        if(a==null)
+            throw new IllegalArgumentException();
+        else
+            pq.insert(a);
     }
 
     /** Return the most urgent assignment WITHOUT removing it. */
     public Assignment peekNext() {
-        return null;   // TODO
+        return pq.min();   // TODO
     }
 
     /** Remove and return the most urgent assignment (you finished it!). */
     public Assignment finishNext() {
-        return null;   // TODO
+        return pq.delMin();   // TODO
     }
 
     public int size() {
-        return 0;      // TODO
+        return pq.size();      // TODO
     }
 
     public boolean isEmpty() {
-        return true;   // TODO
+        return pq.isEmpty();   // TODO
     }
 
     /**
@@ -59,6 +64,12 @@ public class HomeworkPlanner {
         //                and add it to result.
         // TODO: Step 2 - put every assignment back into pq,
         //                so the planner is not empty afterwards.
+        while(!isEmpty()){
+            result.add(pq.delMin());
+        }
+        for(int i=0; i<result.size(); i++){
+            pq.insert(result.get(i));
+        }
         return result;
     }
 
