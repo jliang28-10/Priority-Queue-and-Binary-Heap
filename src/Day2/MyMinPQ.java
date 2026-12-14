@@ -71,20 +71,7 @@ public class MyMinPQ<Key extends Comparable<Key>> {
         Key root = pq[1];
         exch(1, n);
         n--;
-        int i=1;
-        while(i<n){
-            Key c1 = pq[2*i];
-            Key c2 = pq[2*i+1];
-            if(c1.compareTo(c2)<0){
-                if(pq[i].compareTo(c1)>0)
-                    exch(i, 2*i);
-            }else if(c2.compareTo(pq[i])<0){
-                exch(i, 2*i);
-            }
-            else
-                break;
-            i*=2;
-        }
+        sink(1);
         pq[n+1]=null;
         return root;
     }
@@ -93,13 +80,9 @@ public class MyMinPQ<Key extends Comparable<Key>> {
     private void swim(int k) {
         // TODO (Step 2): while k is not the root AND its parent is greater than it,
         //                swap k with its parent, then move k up to the parent's index.
-        int i=k;
-        while(i>=1){
-            if(greater(i/2, i))
-                exch(i/2, i);
-            else
-                break;
-            i/=2;
+        while (k > 1 && greater(k / 2, k)) {
+            exch(k / 2, k);
+            k = k / 2;
         }
 
     }
@@ -111,7 +94,15 @@ public class MyMinPQ<Key extends Comparable<Key>> {
         //   2. if there is a right child (j < n) and it is smaller, use it instead (j++)
         //   3. if pq[k] is NOT greater than pq[j], stop: heap order is fine
         //   4. otherwise swap k and j, and move k down to j
-
+        while (2 * k <= n) {
+            int j = 2 * k;
+            if (j < n && greater(j, j + 1))
+                j++;
+            if (!greater(k, j))
+                break;
+            exch(k, j);
+            k = j;
+        }
     }
 
     // ===================================================================
